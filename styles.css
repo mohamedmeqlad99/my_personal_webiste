@@ -151,26 +151,60 @@ h1 em {
 .socials a { color: var(--muted); text-decoration: none; }
 .socials a:hover { color: var(--accent); }
 
-.pipeline {
-  margin: 0; padding: 20px 20px 14px; border-radius: 20px;
+.run {
+  margin: 0; border-radius: 20px; overflow: hidden; min-width: 0;
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  font-size: 13px;
 }
-.pipeline svg { width: 100%; height: auto; display: block; }
-.wires path { stroke: var(--line); stroke-width: 2; }
-.node rect, .node circle { fill: var(--bg-2); stroke: var(--line); stroke-width: 1.5; }
-.node text { font: 500 14px var(--f-mono); fill: var(--text); text-anchor: middle; }
-.node text.sub { fill: var(--muted); font-size: 12px; }
-.engine rect { stroke: var(--accent); stroke-width: 2; }
-.bronze rect { stroke: var(--bronze); } .bronze text { fill: var(--bronze); }
-.silver rect { stroke: var(--silver); } .silver text { fill: var(--silver); }
-.gold rect { stroke: var(--gold); } .gold text { fill: var(--gold); }
-.dash circle { stroke: var(--c-cyan); stroke-width: 2; }
-.dash path { stroke: var(--c-cyan); }
-.packets circle { fill: var(--c-cyan); }
-.packets circle:nth-child(n+5) { fill: var(--accent); }
-.pipeline figcaption { margin-top: 8px; font: 13px var(--f-mono); color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; }
+.run-bar { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.run-block { padding: 16px 18px; }
+.run-label { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 10px; font: 500 12px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.run-label .muted { color: var(--muted); text-transform: none; letter-spacing: 0; }
+
+.raw { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.raw li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; background: var(--bg-2); transition: opacity .4s; }
+.raw code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px var(--f-mono); color: var(--text); }
+.issue { flex: none; font: 500 11px var(--f-mono); padding: 2px 8px; border-radius: 999px; transition: color .3s, background .3s; }
+/* settled state (also what you see without JS or with reduced motion) */
+.issue { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.raw li:nth-child(2) .issue { color: var(--c-amber); background: color-mix(in srgb, var(--c-amber) 16%, transparent); }
+.raw li { opacity: .55; }
+
+.stages { list-style: none; margin: 0; padding: 4px 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stages li { font: 500 11px var(--f-mono); text-align: center; }
+.stages li::before { content: ""; display: block; height: 4px; border-radius: 2px; margin-bottom: 6px; background: currentColor; transition: opacity .4s; }
+.stages .bronze { color: var(--bronze); } .stages .silver { color: var(--silver); } .stages .gold { color: var(--gold); }
+
+.clean { width: 100%; border-collapse: collapse; font: 12px var(--f-mono); table-layout: fixed; }
+.clean th { text-align: left; font-weight: 500; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; }
+.clean td { padding: 7px 8px; border-bottom: 1px dashed var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s, transform .4s; }
+.clean td:nth-child(2) { text-align: right; padding-right: 16px; }
+.clean th:nth-child(2) { text-align: right; padding-right: 16px; }
+.quarantine { margin: 10px 0 0; font-size: 12px; color: var(--muted); transition: opacity .4s; }
+.quarantine .mono { color: var(--c-amber); margin-right: 6px; }
+.run figcaption { padding: 12px 18px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.checks { color: var(--ok); transition: color .4s; }
+
+/* animated run: JS adds .anim, then .s1 … .s9 one by one */
+.run.anim .raw li { opacity: 1; }
+.run.anim .issue { color: #e5484d; background: color-mix(in srgb, #e5484d 14%, transparent); }
+.run.anim.s1 .raw li:nth-child(1), .run.anim.s3 .raw li:nth-child(3) { opacity: .55; }
+.run.anim.s1 .raw li:nth-child(1) .issue, .run.anim.s3 .raw li:nth-child(3) .issue { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.run.anim.s2 .raw li:nth-child(2) { opacity: .55; }
+.run.anim.s2 .raw li:nth-child(2) .issue { color: var(--c-amber); background: color-mix(in srgb, var(--c-amber) 16%, transparent); }
+.run.anim .stages li::before { opacity: .15; }
+.run.anim.s4 .stages .bronze::before, .run.anim.s5 .stages .silver::before, .run.anim.s6 .stages .gold::before { opacity: 1; }
+.run.anim .clean td, .run.anim .quarantine { opacity: 0; }
+.run.anim .clean td { transform: translateY(4px); }
+.run.anim.s7 tr:nth-child(1) td, .run.anim.s8 tr:nth-child(2) td { opacity: 1; transform: none; }
+.run.anim.s9 .quarantine { opacity: 1; }
+.run.anim .checks { color: var(--muted); }
+.run.anim.s10 .checks { color: var(--ok); }
+
 .ok { color: var(--ok); }
-@media (prefers-reduced-motion: reduce) { .packets { display: none; } .pulse { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } html { scroll-behavior: auto; } }
 
 /* METRICS */
 .metrics {
@@ -281,3 +315,12 @@ h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 700; }
 
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 48px; padding-bottom: 48px; margin-top: 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .footer p { margin: 0; }
+.raw, .raw li { min-width: 0; }
+@media (max-width: 440px) {
+  .run-block { padding: 14px 14px; }
+  .clean { font-size: 11px; }
+  .clean th, .clean td { padding-left: 4px; padding-right: 4px; }
+  .clean td:nth-child(2), .clean th:nth-child(2) { padding-right: 10px; }
+  .clean th:first-child, .clean td:first-child { width: 22%; }
+  .clean th:nth-child(3), .clean td:nth-child(3) { width: 32%; }
+}

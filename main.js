@@ -101,6 +101,19 @@ document.querySelector(".theme-toggle").addEventListener("click", () => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// Hero: replay the raw-to-gold run, one step at a time
+const run = document.querySelector(".run");
+if (run && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const STEPS = 10;
+  const play = () => {
+    for (let i = 1; i <= STEPS; i++) run.classList.remove(`s${i}`);
+    run.classList.add("anim");
+    for (let i = 1; i <= STEPS; i++) setTimeout(() => run.classList.add(`s${i}`), 600 + i * 650);
+  };
+  play();
+  setInterval(play, 600 + STEPS * 650 + 4000);
+}
+
 // Reveal sections on scroll
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const io = new IntersectionObserver((entries) => {

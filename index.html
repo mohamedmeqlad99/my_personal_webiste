@@ -59,65 +59,40 @@
         </ul>
       </div>
 
-      <figure class="pipeline" aria-label="Diagram: four kinds of sources (APIs, PDFs, ERP, events) flow through Airflow and Spark into bronze, silver and gold layers, ending in a dashboard.">
-        <svg viewBox="0 0 520 380" role="img" aria-hidden="true">
-          <defs>
-            <linearGradient id="g-flow" x1="0" x2="1">
-              <stop offset="0" stop-color="var(--c-cyan)"/>
-              <stop offset="1" stop-color="var(--accent)"/>
-            </linearGradient>
-          </defs>
-          <!-- paths -->
-          <g class="wires" fill="none">
-            <path id="w1" d="M96 50 C150 50 150 190 200 190"/>
-            <path id="w2" d="M96 140 C150 140 150 190 200 190"/>
-            <path id="w3" d="M96 240 C150 240 150 190 200 190"/>
-            <path id="w4" d="M96 330 C150 330 150 190 200 190"/>
-            <path id="w5" d="M300 190 L330 190"/>
-            <path id="w6" d="M330 190 L330 70 L360 70"/>
-            <path id="w7" d="M330 190 L360 190"/>
-            <path id="w8" d="M330 190 L330 310 L360 310"/>
-            <path id="w9" d="M440 70 C470 70 470 190 470 190"/>
-            <path id="w10" d="M440 190 L470 190"/>
-            <path id="w11" d="M440 310 C470 310 470 190 470 190"/>
-          </g>
-          <!-- sources -->
-          <g class="node src">
-            <rect x="8" y="30" width="88" height="40" rx="10"/><text x="52" y="55">APIs</text>
-            <rect x="8" y="120" width="88" height="40" rx="10"/><text x="52" y="145">PDFs</text>
-            <rect x="8" y="220" width="88" height="40" rx="10"/><text x="52" y="245">ERP</text>
-            <rect x="8" y="310" width="88" height="40" rx="10"/><text x="52" y="335">Events</text>
-          </g>
-          <!-- engine -->
-          <g class="node engine">
-            <rect x="200" y="150" width="100" height="80" rx="14"/>
-            <text x="250" y="184">Airflow</text>
-            <text x="250" y="206" class="sub">+ Spark</text>
-          </g>
-          <!-- medallion -->
-          <g class="node layer bronze"><rect x="360" y="50" width="80" height="40" rx="10"/><text x="400" y="75">bronze</text></g>
-          <g class="node layer silver"><rect x="360" y="170" width="80" height="40" rx="10"/><text x="400" y="195">silver</text></g>
-          <g class="node layer gold"><rect x="360" y="290" width="80" height="40" rx="10"/><text x="400" y="315">gold</text></g>
-          <!-- dashboard -->
-          <g class="node dash">
-            <circle cx="490" cy="190" r="22"/>
-            <path d="M480 198 v-6 M487 198 v-12 M494 198 v-8 M501 198 v-16" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <!-- packets -->
-          <g class="packets">
-            <circle r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="2.9s" begin="1.1s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="3.4s" begin="0.3s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite"><mpath href="#w6"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="1.2s" begin="1.4s" repeatCount="indefinite"><mpath href="#w7"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="1.6s" begin="0.2s" repeatCount="indefinite"><mpath href="#w8"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="1.4s" begin="1s" repeatCount="indefinite"><mpath href="#w9"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="1s" begin="0.5s" repeatCount="indefinite"><mpath href="#w10"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="1.4s" begin="1.7s" repeatCount="indefinite"><mpath href="#w11"/></animateMotion></circle>
-          </g>
-        </svg>
-        <figcaption><span class="mono">dag: sources_to_dashboard</span> · state <span class="ok">success</span></figcaption>
+      <figure class="run" aria-label="Animation: three messy raw records, with a formatting problem, a missing value and inconsistent city names, pass through bronze, silver and gold layers and come out as a clean, typed table. The row with the missing amount goes to quarantine instead of being dropped, and all 14 quality checks pass.">
+        <div class="run-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mono">fct_orders · daily run</span>
+        </div>
+
+        <div class="run-block">
+          <p class="run-label"><span>raw</span><span class="muted">3 records in</span></p>
+          <ul class="raw">
+            <li><code>{"amt":"1,200 EGP","dt":"25/12/26"}</code><span class="issue">format</span></li>
+            <li><code>43;;2026-12-25;Giza</code><span class="issue">null</span></li>
+            <li><code>44, 980 ," Cairo ",CAIRO</code><span class="issue">messy</span></li>
+          </ul>
+        </div>
+
+        <ol class="stages" aria-hidden="true">
+          <li class="bronze"><span>bronze</span></li>
+          <li class="silver"><span>silver</span></li>
+          <li class="gold"><span>gold</span></li>
+        </ol>
+
+        <div class="run-block">
+          <p class="run-label"><span>gold.fct_orders</span><span class="muted">typed · cleaned</span></p>
+          <table class="clean">
+            <thead><tr><th>order_id</th><th>amount</th><th>order_date</th><th>city</th></tr></thead>
+            <tbody>
+              <tr><td>42</td><td>1200.00</td><td>2026-12-25</td><td>Cairo</td></tr>
+              <tr><td>44</td><td>980.00</td><td>2026-12-25</td><td>Cairo</td></tr>
+            </tbody>
+          </table>
+          <p class="quarantine"><span class="mono">43 → quarantine</span> amount is null, held for review</p>
+        </div>
+
+        <figcaption class="mono"><span class="checks">✓ 14/14 checks passed</span> · 0 rows dropped silently</figcaption>
       </figure>
     </section>
 
